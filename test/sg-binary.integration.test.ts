@@ -15,9 +15,8 @@ const previousOffline = process.env["PI_OFFLINE"];
 
 describe("sg binary integration", () => {
 	beforeAll(() => {
-		// given a hermetic offline-disabled environment so resolution can use
-		// the locally-installed @ast-grep/cli package instead of GitHub
-		delete process.env["PI_OFFLINE"];
+		// Local binary resolution works offline; a missing binary must not trigger a download.
+		process.env["PI_OFFLINE"] = "1";
 	});
 
 	afterAll(() => {

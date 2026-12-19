@@ -32,6 +32,7 @@ export function createFakePi(): { pi: ExtensionAPI; tools: CapturedTool[] } {
 		stderr: "",
 		code: 0,
 		killed: false,
+		truncated: false,
 	});
 	const getActiveTools: ExtensionAPI["getActiveTools"] = () => tools.map((tool) => tool.definition.name);
 	const getAllTools: ExtensionAPI["getAllTools"] = () => [];
@@ -53,15 +54,20 @@ export function createFakePi(): { pi: ExtensionAPI; tools: CapturedTool[] } {
 		registerMessageRenderer,
 		registerMarkdownTransformer,
 		registerEntryRenderer,
+		registerToolRenderer: () => {},
 		sendMessage,
 		sendUserMessage,
 		appendEntry,
+		appendUsage: () => {},
 		setSessionName,
 		getSessionName,
 		setLabel,
 		exec,
 		getActiveTools,
 		getAllTools,
+		registerPendingNamespace: () => {},
+		getPendingNamespaces: () => [],
+		getSettings: () => ({}),
 		setActiveTools,
 		getCommands,
 		setModel,
@@ -69,6 +75,11 @@ export function createFakePi(): { pi: ExtensionAPI; tools: CapturedTool[] } {
 		setThinkingLevel,
 		registerProvider,
 		unregisterProvider,
+		registerMcpServer: () => {},
+		unregisterMcpServer: () => {},
+		getMcpServers: () => [],
+		registerVirtualModel: () => {},
+		unregisterVirtualModel: () => {},
 		events: createEventBus(),
 	} satisfies ExtensionAPI;
 

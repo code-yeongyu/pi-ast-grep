@@ -178,10 +178,10 @@ brew install ast-grep
 ```bash
 git clone https://github.com/code-yeongyu/pi-ast-grep
 cd pi-ast-grep
-bun install            # install dev + peer dependencies (Bun 1.4.2+)
-bun test               # run vitest
-bun run typecheck      # strict tsgo --noEmit
-bun run check          # tsgo + biome
+bun install            # install dev + peer dependencies (CI uses Bun 1.5.0)
+bun run test           # run Vitest
+bun run typecheck      # strict tsc --noEmit
+bun run check          # typecheck, Bun lint/fmt, and rule regression checks
 pi -e ./src/index.ts   # smoke-test inside a real pi session
 ```
 

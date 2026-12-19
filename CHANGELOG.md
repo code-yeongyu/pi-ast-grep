@@ -9,7 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- CI uses Bun 1.4.4 (was 1.4.2).
+- CI uses Bun 1.5.0 for native linting and formatting, following the 1.4.2 to 1.4.4 update.
+- Type-check with TypeScript 7.1.2 (`tsc`) instead of the native preview.
+- Update the Pi test fixtures to 1.10.0, Vitest to 5.1.2 and `@types/node` to 26.6.12.
+- Pin `@ast-grep/cli` to 0.51.4. The fallback when package metadata is unavailable remains 0.45.3.
 
 ## [0.1.1] - 2026-09-24
 

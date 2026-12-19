@@ -53,7 +53,7 @@ jobs:
         run: bun run test:integration
 
       - name: Package smoke
-        run: npm pack --dry-run
+        run: npm pack --dry-run --ignore-scripts --json | bun run test/check-pack.ts
 
   npm-consumer:
     name: npm-consumer

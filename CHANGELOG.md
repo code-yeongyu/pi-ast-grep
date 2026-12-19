@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Type-check with TypeScript 7.1.2 (`tsc`) instead of the native preview.
 - Update the Pi test fixtures to 1.10.0, Vitest to 5.1.2 and `@types/node` to 26.6.12.
 - Pin `@ast-grep/cli` to 0.51.4. The fallback when package metadata is unavailable remains 0.45.3.
+- Check lint errors and permitted exceptions with Bun-native fixtures. Keep the archive validator placeholder as a pending test.
+- Align the Vite and Rolldown test toolchain across lockfiles. Use the types bundled with `extract-zip`.
+- Declare `typebox` directly instead of relying on Pi's dependency layout. Limit the npm package to extension sources and documentation.
 
 ## [0.1.1] - 2026-09-24
 

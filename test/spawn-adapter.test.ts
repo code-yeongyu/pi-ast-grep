@@ -11,7 +11,13 @@ function spawnNode(script: string) {
 describe("collectProcessOutputWithTimeout", () => {
 	it("#given successful process #when collecting output #then returns stdout stderr and zero exit", async () => {
 		// given
-		const processHandle = spawnNode("process.stdout.write('hello'); process.stderr.write('warn'); process.exit(0)");
+		// Write directly to the pipes even when Node cannot identify the inherited stdio handles.
+		const processHandle = spawnNode(`
+			const { writeSync } = require("node:fs");
+			writeSync(1, "hello");
+			writeSync(2, "warn");
+			process.exit(0);
+		`);
 
 		// when
 		const output = await collectProcessOutputWithTimeout(processHandle, 5_000);
@@ -22,7 +28,7 @@ describe("collectProcessOutputWithTimeout", () => {
 
 	it("#given nonzero process #when collecting output #then returns nonzero exit code", async () => {
 		// given
-		const processHandle = spawnNode("process.stderr.write('boom'); process.exit(2)");
+		const processHandle = spawnNode('require("node:fs").writeSync(2, "boom"); process.exit(2)');
 
 		// when
 		const output = await collectProcessOutputWithTimeout(processHandle, 5_000);

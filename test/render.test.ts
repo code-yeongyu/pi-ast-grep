@@ -1,12 +1,14 @@
+import { stripVTControlCharacters } from "node:util";
+
 import type { AgentToolResult } from "@earendil-works/pi-coding-agent";
 import { Theme } from "@earendil-works/pi-coding-agent";
+import type { Component } from "@earendil-works/pi-tui";
 import { describe, expect, it } from "vitest";
 
 import { renderReplaceResult, renderSearchResult } from "../src/ast-grep/render.js";
 import type { AstGrepReplaceDetails, AstGrepSearchDetails } from "../src/ast-grep/tools.js";
 import { makeCliMatch } from "./helpers/sg-fixtures.js";
 
-const ANSI_PATTERN = /\u001b\[[0-9;]*m/g;
 const COLOR = "#ffffff";
 const testTheme = new Theme(
 	{
@@ -67,12 +69,8 @@ const testTheme = new Theme(
 	"truecolor",
 );
 
-function stripAnsi(text: string): string {
-	return text.replace(ANSI_PATTERN, "");
-}
-
-function renderText(component: { render(width: number): string[] }): string {
-	return stripAnsi(component.render(240).join("\n"));
+function renderText(component: Pick<Component, "render">): string {
+	return stripVTControlCharacters(component.render(240).join("\n"));
 }
 
 function makeSearchDetails(overrides: Partial<AstGrepSearchDetails> = {}): AstGrepSearchDetails {

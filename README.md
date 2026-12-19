@@ -56,9 +56,9 @@ Pick whichever route fits:
 
 ```bash
 # 1. From npm (once published)
-pi install npm:@code-yeongyu/pi-ast-grep
+pi install npm:pi-ast-grep
 
-# 2. From git (once the repository is pushed)
+# 2. From git
 pi install git:github.com/code-yeongyu/pi-ast-grep
 
 # 3. Manual placement (always works)
@@ -178,14 +178,18 @@ brew install ast-grep
 ```bash
 git clone https://github.com/code-yeongyu/pi-ast-grep
 cd pi-ast-grep
-bun install            # install dev + peer dependencies (Bun 1.4.2+)
-bun test               # run vitest
-bun run typecheck      # strict tsgo --noEmit
-bun run check          # tsgo + biome
+bun install            # install dev + peer dependencies (CI uses Bun 1.5.0)
+bun run test           # run Vitest
+bun run typecheck      # strict tsc --noEmit
+bun run check          # typecheck, Bun lint/fmt, and rule regression checks
 pi -e ./src/index.ts   # smoke-test inside a real pi session
 ```
 
-npm consumers can still install and test with `npm ci` / `npm test`. The lockfile `package-lock.json` is kept for that path.
+From a checkout, `npm ci` and `npm test` use `package-lock.json` and Node without requiring Bun. Keep both lockfiles in sync when changing dependencies. Pi peers stay at `*` for hosts with date-based versions; the exact Pi dev dependencies are test fixtures.
+
+`bun run check` uses Bun's built-in lint and format commands, not standalone Oxc packages. The rule probes in `test/check-lint.ts` cover the original explicit errors (type imports, `const`, explicit `any`, non-null assertions), exceptions, representative recommended rules, and repository restrictions.
+
+Before a release, check the version against existing tags and run `npm pack --dry-run --ignore-scripts`. The `pi-ast-grep` package ships the TypeScript extension and documentation, not the test suite, lockfiles or development configs. CI checks the package but does not publish it.
 
 The test suite uses vitest. Test descriptions follow `#given .. #when .. #then` style; bodies use plain `// given / // when / // then` comments. No `any`, no enums.
 

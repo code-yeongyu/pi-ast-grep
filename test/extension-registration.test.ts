@@ -2,6 +2,16 @@ import { Type } from "typebox";
 import { describe, expect, it } from "vitest";
 
 import { ast_grep_replace, ast_grep_search } from "../src/ast-grep/tools.js";
+import registerExtension from "../src/index.js";
+import { createFakePi } from "./helpers/fake-pi.js";
+
+it("#given the Pi API #when loading the extension #then it registers both tools", () => {
+	const { pi, tools } = createFakePi();
+
+	registerExtension(pi);
+
+	expect(tools.map(({ definition }) => definition)).toEqual([ast_grep_search, ast_grep_replace]);
+});
 
 describe("ast_grep_search tool definition", () => {
 	it("#given search tool #when inspecting metadata #then exposes expected name label and description", () => {
